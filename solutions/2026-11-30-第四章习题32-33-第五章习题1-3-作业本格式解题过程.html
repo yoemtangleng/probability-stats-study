@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四章习题 32、33 ・ 第五章习题 1、3 解题过程</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1e1c;--muted:#6b6a65;--line:#d9d6cc;--box:#ffffff;--tip:#f3f0e6}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1b;--fg:#ecebe6;--muted:#a3a19a;--line:#44433f;--box:#252523;--tip:#2d2c29}}
+body{background:var(--bg);color:var(--fg);font-family:"Songti SC","Noto Serif SC",serif;line-height:1.9;font-size:16px;margin:0;padding:24px 16px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.src{color:var(--muted);font-size:13px;margin:0 0 24px}
+section{background:var(--box);border:0.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 20px}
+h2{font-size:18px;font-weight:500;margin:0 0 8px}
+.q{color:var(--muted);font-size:14px;margin:0 0 10px}
+.tip{background:var(--tip);border-radius:8px;padding:8px 14px;font-size:14px;margin:0 0 12px}
+.ans{border:1px solid var(--fg);border-radius:8px;padding:6px 14px;display:inline-block;margin-top:6px}
+p{margin:4px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>第四章习题 32、33 ・ 第五章习题 1、3</h1>
+<p class="src">来源：教材《概率论与数理统计》第五版 习题四 p.119、习题五 p.128–129 ・ 作业本格式 ・ 灰色框是思路提示，不用抄</p>
+
+<!-- ============ 4-32 ============ -->
+<section>
+<h2>第四章 32.</h2>
+<p class="q">设随机变量 $\left(X,Y\right)$ 具有概率密度 $f(x,y)=\begin{cases}\dfrac18(x+y),&0\le x\le2,\ 0\le y\le2\\0,&\text{其他}\end{cases}$，求 $E(X)$，$E(Y)$，$\mathrm{Cov}(X,Y)$，$\rho_{XY}$，$D(X+Y)$。</p>
+<div class="tip">思路：区域是正方形，上下限都是 0 到 2。先求 $E(X)$、$E(X^2)$、$E(XY)$，其余都由公式拼出来。$x$、$y$ 在密度里对称，所以 $Y$ 的结果和 $X$ 一样。</div>
+<p><b>解：</b>先求 $X$ 的边缘概率密度。当 $0\le x\le2$ 时，</p>
+$$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy=\int_0^2\dfrac18(x+y)\,dy=\dfrac18\left[xy+\dfrac{y^2}{2}\right]_0^2=\dfrac18(2x+2)=\dfrac{x+1}{4}$$
+<p>其他情况 $f_X(x)=0$。由 $f(x,y)$ 关于 $x,y$ 对称，同理 $f_Y(y)=\dfrac{y+1}{4}$，$0\le y\le2$。</p>
+
+<p>（1）求 $E(X)$，$E(Y)$：</p>
+$$E(X)=\int_0^2x\cdot\dfrac{x+1}{4}\,dx=\dfrac14\int_0^2(x^2+x)\,dx=\dfrac14\left[\dfrac{x^3}{3}+\dfrac{x^2}{2}\right]_0^2=\dfrac14\left(\dfrac83+2\right)=\dfrac76$$
+<p>同理 $E(Y)=\dfrac76$。</p>
+
+<p>（2）求 $\mathrm{Cov}(X,Y)$：</p>
+$$E(XY)=\int_0^2\!\!\int_0^2xy\cdot\dfrac18(x+y)\,dy\,dx=\dfrac18\int_0^2\!\!\int_0^2(x^2y+xy^2)\,dy\,dx$$
+$$=\dfrac18\int_0^2\left[\dfrac{x^2y^2}{2}+\dfrac{xy^3}{3}\right]_0^2dx=\dfrac18\int_0^2\left(2x^2+\dfrac{8x}{3}\right)dx=\dfrac18\left(\dfrac{16}{3}+\dfrac{16}{3}\right)=\dfrac43$$
+$$\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=\dfrac43-\dfrac76\cdot\dfrac76=\dfrac{48}{36}-\dfrac{49}{36}=-\dfrac1{36}$$
+
+<p>（3）求 $\rho_{XY}$：</p>
+$$E(X^2)=\int_0^2x^2\cdot\dfrac{x+1}{4}\,dx=\dfrac14\int_0^2(x^3+x^2)\,dx=\dfrac14\left[\dfrac{x^4}{4}+\dfrac{x^3}{3}\right]_0^2=\dfrac14\left(4+\dfrac83\right)=\dfrac53$$
+$$D(X)=E(X^2)-[E(X)]^2=\dfrac53-\dfrac{49}{36}=\dfrac{60}{36}-\dfrac{49}{36}=\dfrac{11}{36}$$
+<p>同理 $D(Y)=\dfrac{11}{36}$。于是</p>
+$$\rho_{XY}=\dfrac{\mathrm{Cov}(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}=\dfrac{-\dfrac1{36}}{\dfrac{11}{36}}=-\dfrac1{11}$$
+
+<p>（4）求 $D(X+Y)$：</p>
+$$D(X+Y)=D(X)+D(Y)+2\,\mathrm{Cov}(X,Y)=\dfrac{11}{36}+\dfrac{11}{36}-\dfrac{2}{36}=\dfrac{20}{36}=\dfrac59$$
+<div class="ans">$E(X)=E(Y)=\dfrac76$，$\mathrm{Cov}(X,Y)=-\dfrac1{36}$，$\rho_{XY}=-\dfrac1{11}$，$D(X+Y)=\dfrac59$</div>
+<p class="q" style="margin-top:10px">检验：$\displaystyle\int_0^2f_X(x)\,dx=\dfrac14(2+2)=1$ ✓；$\rho_{XY}$ 在 $-1$ 到 1 之间 ✓。</p>
+</section>
+
+<!-- ============ 4-33 ============ -->
+<section>
+<h2>第四章 33.</h2>
+<p class="q">设随机变量 $X\sim N(\mu,\sigma^2)$，$Y\sim N(\mu,\sigma^2)$，且设 $X,Y$ 相互独立，试求 $Z_1=\alpha X+\beta Y$ 和 $Z_2=\alpha X-\beta Y$ 的相关系数（其中 $\alpha,\beta$ 是不为零的常数）。</p>
+<div class="tip">思路：相关系数 = 协方差 ÷ 两个标准差。协方差像乘法一样"展开"。独立 ⇒ $\mathrm{Cov}(X,Y)=0$。正态在这里只用到 $D(X)=D(Y)=\sigma^2$。</div>
+<p><b>解：</b>由题意 $D(X)=D(Y)=\sigma^2$；$X,Y$ 相互独立，所以 $\mathrm{Cov}(X,Y)=0$。</p>
+<p>（1）求协方差。利用协方差的性质展开：</p>
+$$\mathrm{Cov}(Z_1,Z_2)=\mathrm{Cov}(\alpha X+\beta Y,\ \alpha X-\beta Y)$$
+$$=\alpha^2\mathrm{Cov}(X,X)-\alpha\beta\,\mathrm{Cov}(X,Y)+\beta\alpha\,\mathrm{Cov}(Y,X)-\beta^2\mathrm{Cov}(Y,Y)$$
+$$=\alpha^2D(X)-\beta^2D(Y)=(\alpha^2-\beta^2)\sigma^2$$
+<p>（2）求方差。由独立性，</p>
+$$D(Z_1)=\alpha^2D(X)+\beta^2D(Y)=(\alpha^2+\beta^2)\sigma^2$$
+$$D(Z_2)=\alpha^2D(X)+(-\beta)^2D(Y)=(\alpha^2+\beta^2)\sigma^2$$
+<p>（3）求相关系数：</p>
+$$\rho_{Z_1Z_2}=\dfrac{\mathrm{Cov}(Z_1,Z_2)}{\sqrt{D(Z_1)}\sqrt{D(Z_2)}}=\dfrac{(\alpha^2-\beta^2)\sigma^2}{(\alpha^2+\beta^2)\sigma^2}=\dfrac{\alpha^2-\beta^2}{\alpha^2+\beta^2}$$
+<div class="ans">$\rho_{Z_1Z_2}=\dfrac{\alpha^2-\beta^2}{\alpha^2+\beta^2}$</div>
+<p class="q" style="margin-top:10px">检验：$\alpha=\beta$ 时结果为 0；分子绝对值不超过分母，所以结果在 $-1$ 到 1 之间 ✓。</p>
+</section>
+
+<!-- ============ 5-1 ============ -->
+<section>
+<h2>第五章 1.</h2>
+<p class="q">据以往经验，某种电器元件的寿命服从均值为 100 h 的指数分布，现随机地取 16 只，设它们的寿命是相互独立的。求这 16 只元件的寿命的总和大于 1 920 h 的概率。</p>
+<div class="tip">思路：信号是"很多个独立同分布的量相加"→ 用独立同分布的中心极限定理。步骤：求和的均值、方差 → 标准化 → 查 $\Phi$ 表。</div>
+<p><b>解：</b>设第 $k$ 只元件的寿命为 $X_k$，$k=1,2,\cdots,16$。$X_k$ 服从均值为 100 的指数分布，所以</p>
+$$E(X_k)=100,\qquad D(X_k)=100^2=10\,000$$
+<p>记 $X=\displaystyle\sum_{k=1}^{16}X_k$。由独立性，</p>
+$$E(X)=16\times100=1\,600,\qquad D(X)=16\times10\,000=160\,000,\qquad \sqrt{D(X)}=400$$
+<p>由独立同分布的中心极限定理，$\dfrac{X-1\,600}{400}$ 近似服从 $N(0,1)$。于是</p>
+$$P\{X>1\,920\}=1-P\{X\le1\,920\}=1-P\left\{\dfrac{X-1\,600}{400}\le\dfrac{1\,920-1\,600}{400}\right\}$$
+$$\approx1-\Phi(0.8)=1-0.788\,1=0.211\,9$$
+<div class="ans">$P\{X>1\,920\}\approx0.211\,9$</div>
+</section>
+
+<!-- ============ 5-3 ============ -->
+<section>
+<h2>第五章 3.</h2>
+<p class="q">计算器在进行加法时，将每个加数舍入最靠近它的整数，设所有舍入误差相互独立且在 $\left(-0.5,\,0.5\right)$ 上服从均匀分布。（1）将 1 500 个数相加，问误差总和的绝对值超过 15 的概率是多少？（2）最多可有几个数相加使得误差总和的绝对值小于 10 的概率不小于 0.90？</p>
+<div class="tip">思路：还是"很多个独立同分布的量相加"→ 中心极限定理。均匀分布 $U(a,b)$：均值 $\dfrac{a+b}{2}$，方差 $\dfrac{(b-a)^2}{12}$。（2）是反过来：已知概率，求 $n$。</div>
+<p><b>解：</b>设第 $k$ 个加数的舍入误差为 $X_k$，$X_k\sim U(-0.5,\,0.5)$，所以</p>
+$$E(X_k)=\dfrac{-0.5+0.5}{2}=0,\qquad D(X_k)=\dfrac{\left[0.5-(-0.5)\right]^2}{12}=\dfrac1{12}$$
+
+<p>（1）$n=1\,500$，记误差总和 $V=\displaystyle\sum_{k=1}^{1500}X_k$，则</p>
+$$E(V)=0,\qquad D(V)=\dfrac{1\,500}{12}=125,\qquad \sqrt{D(V)}=\sqrt{125}\approx11.18$$
+<p>由中心极限定理，$\dfrac{V}{\sqrt{125}}$ 近似服从 $N(0,1)$。于是</p>
+$$P\{|V|>15\}=1-P\{|V|\le15\}=1-P\left\{\left|\dfrac{V}{\sqrt{125}}\right|\le\dfrac{15}{\sqrt{125}}\right\}$$
+$$\approx1-\left[2\Phi(1.34)-1\right]=2\left[1-\Phi(1.34)\right]=2\times(1-0.909\,9)=0.180\,2$$
+<div class="ans">$P\{|V|>15\}\approx0.180\,2$</div>
+
+<p style="margin-top:14px">（2）设有 $n$ 个数相加，误差总和 $V_n=\displaystyle\sum_{k=1}^{n}X_k$，则</p>
+$$E(V_n)=0,\qquad D(V_n)=\dfrac{n}{12},\qquad \sqrt{D(V_n)}=\sqrt{\dfrac{n}{12}}$$
+<p>由中心极限定理，</p>
+$$P\{|V_n|<10\}=P\left\{\left|\dfrac{V_n}{\sqrt{n/12}}\right|<\dfrac{10}{\sqrt{n/12}}\right\}\approx2\Phi\left(\dfrac{10}{\sqrt{n/12}}\right)-1$$
+<p>要求它不小于 0.90：</p>
+$$2\Phi\left(\dfrac{10}{\sqrt{n/12}}\right)-1\ge0.90\ \Longrightarrow\ \Phi\left(\dfrac{10}{\sqrt{n/12}}\right)\ge0.95$$
+<p>查表 $\Phi(1.645)=0.95$，$\Phi$ 单调增，所以</p>
+$$\dfrac{10}{\sqrt{n/12}}\ge1.645\ \Longrightarrow\ \sqrt{n}\le\dfrac{10\sqrt{12}}{1.645}\approx21.06\ \Longrightarrow\ n\le443.45$$
+<p>$n$ 取整数，所以最多 443 个数相加。</p>
+<div class="ans">最多 443 个数</div>
+<p class="q" style="margin-top:10px">检验：$n=443$ 时 $\dfrac{10}{\sqrt{443/12}}\approx1.646\ge1.645$ ✓；$n=444$ 时 $\approx1.644<1.645$ ✗。</p>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});</script>
+</body>
+</html>
