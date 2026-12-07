@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率统计 模拟卷 01（试卷）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+body{background:#fff;color:#111;font-family:"Songti SC","Noto Serif SC",serif;line-height:1.9;font-size:16px;margin:0;padding:24px 16px}
+main{max-width:780px;margin:0 auto}
+.cover{text-align:center;margin-bottom:28px}
+.cover h1{font-size:26px;margin:0}
+.cover p{margin:2px 0}
+table{border-collapse:collapse;margin:10px auto}
+td,th{border:1px solid #333;padding:4px 16px;text-align:center;font-weight:normal}
+.score td{width:48px;height:28px}
+h2{font-size:17px;margin:26px 0 8px}
+.item{margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px;margin:4px 0 0 2em}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.space{height:260px}
+.note{font-size:13px;color:#555}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+@media print{.space{height:360px}h2{break-after:avoid}.big{break-before:page}}
+</style>
+</head>
+<body>
+<main>
+<div class="cover">
+<h1>概率统计 模拟卷 01</h1>
+<p>（仿 北航 2023–2024 学年第一学期 期末试卷题型与分值）</p>
+<p>闭卷 · 120 分钟 · 满分 100 分</p>
+<p class="note">建议：计时 120 分钟，合上书，做完再打开《解答》对照。</p>
+<table class="score"><tr><th>题号</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>七</th><th>总分</th></tr>
+<tr><td>得分</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+</div>
+
+<h2>一、填空题（每小题 4 分，共 20 分）</h2>
+
+<div class="item">1．设随机事件 $A,B$ 满足 $P(A)=0.4$，$P(B)=0.5$，$P(A\mid B)=0.6$，则 $P(AB)=$ ______，$P(A\cup B)=$ ______．</div>
+
+<div class="item">2．将 3 个球随机放入 4 个杯子中去，则杯子中球的最大数量为 2 的概率是 ______．</div>
+
+<div class="item">3．设二维随机变量 $\left(X,Y\right)$ 的分布律为
+<table>
+<tr><th>$X\ \backslash\ Y$</th><th>0</th><th>1</th><th>2</th></tr>
+<tr><td>0</td><td>0.1</td><td>0.2</td><td>0.1</td></tr>
+<tr><td>1</td><td>0.2</td><td>0.1</td><td>0.3</td></tr>
+</table>
+则 $Y$ 的边缘分布律为 ____________________．</div>
+
+<div class="item">4．设随机变量 $X,Y$ 相互独立，且 $X\sim N(2,1)$，$Y\sim N(1,4)$，则 $Z=X-2Y$ 的期望 $E(Z)=$ ______，方差 $D(Z)=$ ______．</div>
+
+<div class="item">5．设随机变量 $X$ 的期望 $E(X)=2$，方差 $D(X)=2$，根据切比雪夫不等式，$P\{|X-2|&lt;3\}\ \ge$ ______．</div>
+
+<h2>二、单项选择题（每小题 4 分，共 20 分）</h2>
+
+<div class="item">1．甲、乙、丙三人独立地破译一份密码，各自能译出的概率分别为 $\dfrac12,\ \dfrac13,\ \dfrac14$，则密码被译出的概率为（　　）．
+<div class="opts"><span>(A) $\dfrac1{24}$</span><span>(B) $\dfrac34$</span><span>(C) $\dfrac14$</span><span>(D) $\dfrac{11}{24}$</span></div></div>
+
+<div class="item">2．设二维随机变量 $\left(X,Y\right)$ 的分布律同填空题第 3 题，则 $P\{X&lt;Y\}=$（　　）．
+<div class="opts"><span>(A) 0.3</span><span>(B) 0.4</span><span>(C) 0.5</span><span>(D) 0.6</span></div></div>
+
+<div class="item">3．设 $X,Y$ 为两个随机变量，方差都存在且大于 0．若 $D(X+Y)=D(X-Y)$，则一定有（　　）．
+<div class="opts two"><span>(A) $X,Y$ 相互独立</span><span>(B) $X,Y$ 不相关</span><span>(C) $X,Y$ 不独立</span><span>(D) $D(X)D(Y)=0$</span></div></div>
+
+<div class="item">4．设 $X_1,X_2$ 是来自总体 $X$ 的样本，$E(X)=\mu$ 未知，则下列统计量中是 $\mu$ 的无偏估计量的是（　　）．
+<div class="opts"><span>(A) $X_1+X_2$</span><span>(B) $\dfrac12X_1+\dfrac13X_2$</span><span>(C) $\dfrac14X_1+\dfrac34X_2$</span><span>(D) $\overline{X}^{\,2}$</span></div></div>
+
+<div class="item">5．某种灯泡寿命 $X\sim N(\mu,\sigma^2)$，$\sigma$ 未知．抽取 16 只，测得样本均值 $\bar x=20$（百小时），样本标准差 $s=4$．设 $t_\alpha(n)$ 为 $t$ 分布的上侧 $\alpha$ 分位点，$z_\alpha$ 为标准正态分布的上侧 $\alpha$ 分位点，则 $\mu$ 的置信水平为 0.95 的置信区间是（　　）．
+<div class="opts two"><span>(A) $\left(20-z_{0.025},\ 20+z_{0.025}\right)$</span><span>(B) $\left(20-t_{0.025}(15),\ 20+t_{0.025}(15)\right)$</span><span>(C) $\left(20-t_{0.025}(16),\ 20+t_{0.025}(16)\right)$</span><span>(D) $\left(20-4t_{0.05}(15),\ 20+4t_{0.05}(15)\right)$</span></div></div>
+
+<h2 class="big">三、（10 分）</h2>
+<div class="item">某仓库的同一种零件由甲、乙、丙三个工厂生产，分别占 50%、30%、20%；三个工厂的次品率分别为 2%、3%、5%．现从仓库中随机取一件．<br>
+(1) 求取到次品的概率；<br>
+(2) 若取到的是次品，求它是丙工厂生产的概率．</div>
+<div class="space"></div>
+
+<h2 class="big">四、（12 分）</h2>
+<div class="item">设随机变量 $X$ 的概率密度为
+$$f(x)=\begin{cases}k(1+x),&0&lt;x&lt;1\\[2pt]0,&\text{其他}\end{cases}$$
+求 (1) 常数 $k$；(2) $X$ 的分布函数 $F(x)$；(3) $P\left\{X&gt;\dfrac12\right\}$；(4) $E(X)$ 与 $D(X)$．</div>
+<div class="space"></div>
+
+<h2 class="big">五、（14 分）</h2>
+<div class="item">设二维连续型随机变量 $\left(X,Y\right)$ 的概率密度为
+$$f(x,y)=\begin{cases}3x,&0&lt;y&lt;x&lt;1\\[2pt]0,&\text{其他}\end{cases}$$
+(1) 求 $X,Y$ 的边缘概率密度 $f_X(x)$，$f_Y(y)$，并判断 $X,Y$ 是否相互独立；<br>
+(2) 求 $P\{X+Y&lt;1\}$；<br>
+(3) 求 $Z=X+Y$ 的概率密度 $f_Z(z)$．</div>
+<div class="space"></div>
+
+<h2 class="big">六、（12 分）</h2>
+<div class="item">某小区有 400 户家庭，晚高峰时每户使用公共充电桩的概率为 0.2，且各户是否使用相互独立．设 $X$ 表示晚高峰同时使用充电桩的户数．<br>
+(1) 写出 $X$ 的分布律，并求 $E(X)$，$D(X)$；<br>
+(2) 利用中心极限定理，求晚高峰同时使用的户数超过 92 的概率；<br>
+(3) 小区至少要建多少个充电桩，才能以不低于 0.975 的概率保证晚高峰每户需要时都有桩可用？<br>
+（已知 $\Phi(1.5)=0.9332$，$\Phi(1.96)=0.975$）</div>
+<div class="space"></div>
+
+<h2 class="big">七、（12 分）</h2>
+<div class="item">设总体 $X$ 的分布律为
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>$p_k$</th><td>$\theta^2$</td><td>$2\theta(1-\theta)$</td><td>$\theta^2$</td><td>$1-2\theta$</td></tr>
+</table>
+其中 $0&lt;\theta&lt;\dfrac12$ 是未知参数．<br>
+(1) 求参数 $\theta$ 的矩估计量；<br>
+(2) 已知来自总体的样本值为 3, 1, 3, 0, 3, 1, 2, 3，求 $\theta$ 的矩估计值；<br>
+(3) 对 (2) 中的样本值，求 $\theta$ 的最大似然估计值．</div>
+<div class="space"></div>
+
+</main>
+</body>
+</html>
