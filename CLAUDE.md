@@ -145,6 +145,7 @@
 - `.md` 是 Obsidian 笔记（他的库：`~/Documents/Obsidian Vault`）：数学用 `$...$`/`$$...$$`，`<` `>` 写成 `\lt` `\gt`，绝对值用 `\lvert\rvert`；图存成同文件夹的白底 `.svg`，用 `![[文件名.svg]]` 嵌入。
 - 解答：开头放答案速查表；每题用 callout `> [!tip] 思路` → 过程 → `> [!success] 答案` → `> [!info] 检验` / `> [!warning] 易错`。
 - 试卷：大题后放 `<div class="space"></div>` 留答题空白，需要时用 `<div class="page-break"></div>` 分页。
+- 生成后把整个 `模拟卷NN` 文件夹复制到 Obsidian 库的 `概率统计/` 下（2026-12-07 他同意直接复制）。
 - PDF：`node tools/md2pdf.js "<md 路径>"`（离线 KaTeX 在 `tools/katex/`，用本机 Chrome 打印）。生成后读一遍 PDF 检查排版；答案先用程序核算。
 - 出题参考往年真题 `2023概率统计试卷(北航国际学院).pdf` 的题型与分值（7 大题 100 分）。
 
