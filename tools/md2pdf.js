@@ -33,11 +33,13 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const tex = (src, display) => katex.renderToString(src, { displayMode: display, throwOnError: true, strict: false });
 
 function inline(s) {
+  // 先把 **粗体** 换成标记（粗体里可以有公式），再分出公式
+  s = s.replace(/\*\*(.+?)\*\*/g, '\u0001$1\u0002');
   const parts = s.split(/(\$[^$\n]+?\$)/g);
   return parts.map(p => {
     if (/^\$[^$]+\$$/.test(p)) return tex(p.slice(1, -1), false);
-    return esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  }).join('');
+    return esc(p);
+  }).join('').replace(/\u0001/g, '<b>').replace(/\u0002/g, '</b>');
 }
 
 function splitRow(line) {
@@ -92,6 +94,7 @@ function renderBlocks(lines, dir) {
     while (i < lines.length) {
       const u = lines[i].trim();
       if (u === '' || /^(#{1,4}\s|\||>|\$\$|!\[\[|<div)/.test(u)) break;
+      if (u.includes('$$')) throw new Error('独立公式 $$…$$ 要单独占一行（前面空一行）：' + u.slice(0, 60));
       para.push(inline(u)); i++;
     }
     out += '<div class="para">' + para.map(l => `<div class="ln">${l}</div>`).join('') + '</div>\n';
