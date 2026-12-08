@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 周作业 1–5 解题过程</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1e1c;--muted:#6b6a65;--line:#d9d6cc;--box:#ffffff;--tip:#f3f0e6}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1b;--fg:#ecebe6;--muted:#a3a19a;--line:#44433f;--box:#252523;--tip:#2d2c29}}
+body{background:var(--bg);color:var(--fg);font-family:"Songti SC","Noto Serif SC",serif;line-height:1.9;font-size:16px;margin:0;padding:24px 16px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.src{color:var(--muted);font-size:13px;margin:0 0 24px}
+section{background:var(--box);border:0.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 20px}
+h2{font-size:18px;font-weight:500;margin:0 0 8px}
+.q{color:var(--muted);font-size:14px;margin:0 0 10px}
+.tip{background:var(--tip);border-radius:8px;padding:8px 14px;font-size:14px;margin:0 0 12px}
+.ans{border:1px solid var(--fg);border-radius:8px;padding:6px 14px;display:inline-block;margin-top:6px}
+p{margin:4px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>第 13 周作业 1–5（大数定律与中心极限定理）</h1>
+<p class="src">来源：第 13 周课件 p.64–65「第 13 周正式作业」・ 作业本格式 ・ 灰色框是思路提示，不用抄 ・ $\Phi$ 值查标准正态分布表</p>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. 考试通过人数</h2>
+<p class="q">某公司有 400 名员工参加一种资格证书考试。按往年经验，该考试通过率为 0.9。设员工是否通过相互独立，求 400 名员工中至少有 354 人考试通过的概率。</p>
+<div class="tip">思路：信号是"很多次独立重复、每次只有通过/不通过"→ 通过人数服从二项分布，$n$ 很大 → 用棣莫弗–拉普拉斯中心极限定理：均值 $np$，方差 $np(1-p)$ → 标准化 → 查 $\Phi$ 表。</div>
+<p><b>解：</b>设 $X$ 为 400 名员工中考试通过的人数，则 $X\sim b(400,\,0.9)$，</p>
+$$E(X)=np=400\times0.9=360,\qquad D(X)=np(1-p)=400\times0.9\times0.1=36,\qquad \sqrt{D(X)}=6$$
+<p>由棣莫弗–拉普拉斯中心极限定理，$\dfrac{X-360}{6}$ 近似服从 $N(0,1)$。于是</p>
+$$P\{X\ge354\}=1-P\{X<354\}=1-P\left\{\dfrac{X-360}{6}<\dfrac{354-360}{6}\right\}\approx1-\Phi(-1)$$
+$$=1-\left[1-\Phi(1)\right]=\Phi(1)=0.841\,3$$
+<div class="ans">$P\{X\ge354\}\approx0.841\,3$</div>
+<p class="q" style="margin-top:10px">检验：354 比均值 360 少 1 个标准差，"至少 354"包含了均值以上的一半还多，所以概率应大于 0.5 ✓。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 两个班平均成绩的比较</h2>
+<p class="q">甲、乙两班同时上一门课，分别有 25 人、64 人。该课程期末考试成绩的总体均值为 78 分，标准差为 14 分。设各学生成绩相互独立、同分布，用中心极限定理比较：哪个班平均成绩超过 80 分的概率更大？</p>
+<div class="tip">思路：平均成绩 $\overline{X}=\dfrac1n\sum X_k$ 是"很多个独立同分布相加再除以 $n$"→ 中心极限定理。$E(\overline X)=\mu$，$D(\overline X)=\dfrac{\sigma^2}{n}$。两个班分别算一次，比大小。</div>
+<p><b>解：</b>设某班有 $n$ 名学生，第 $k$ 名学生成绩为 $X_k$，$E(X_k)=78$，$D(X_k)=14^2$。该班平均成绩 $\overline{X}=\dfrac1n\displaystyle\sum_{k=1}^nX_k$，则</p>
+$$E(\overline X)=78,\qquad D(\overline X)=\dfrac{14^2}{n},\qquad \sqrt{D(\overline X)}=\dfrac{14}{\sqrt n}$$
+<p>由独立同分布的中心极限定理，$\dfrac{\overline X-78}{14/\sqrt n}$ 近似服从 $N(0,1)$，所以</p>
+$$P\{\overline X>80\}=1-P\left\{\dfrac{\overline X-78}{14/\sqrt n}\le\dfrac{80-78}{14/\sqrt n}\right\}\approx1-\Phi\left(\dfrac{2\sqrt n}{14}\right)$$
+
+<p>（1）甲班，$n=25$，$\sqrt n=5$：</p>
+$$P\{\overline X_{\text{甲}}>80\}\approx1-\Phi\left(\dfrac{2\times5}{14}\right)=1-\Phi(0.71)=1-0.761\,1=0.238\,9$$
+<p>（2）乙班，$n=64$，$\sqrt n=8$：</p>
+$$P\{\overline X_{\text{乙}}>80\}\approx1-\Phi\left(\dfrac{2\times8}{14}\right)=1-\Phi(1.14)=1-0.872\,9=0.127\,1$$
+<p>因为 $0.238\,9>0.127\,1$，所以甲班平均成绩超过 80 分的概率更大。</p>
+<div class="ans">甲班 $\approx0.238\,9$，乙班 $\approx0.127\,1$；<b>甲班概率更大</b></div>
+<p class="q" style="margin-top:10px">检验（直觉）：人数越多，平均成绩越集中在 78 附近（方差 $\dfrac{196}{n}$ 越小），越难偏到 80 以上，所以人少的甲班概率更大 ✓。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 器件接续使用的总寿命</h2>
+<p class="q">30 个电子器件 $D_1,D_2,\cdots,D_{30}$ 依次接续使用：$D_1$ 损坏后使用 $D_2$，依此类推。设各器件寿命相互独立，均服从率参数 $\lambda=0.1\,\mathrm{h}^{-1}$ 的指数分布。令 $T$ 为 30 个器件使用的总时数，求 $P\{T>350\,\mathrm h\}$。</p>
+<div class="tip">思路：总时数 = 30 个寿命相加，独立同分布 → 中心极限定理。注意参数换算：率参数 $\lambda=0.1$ 就是教材里的 $\theta=\dfrac1\lambda=10$，均值 10，方差 $10^2=100$。</div>
+<p><b>解：</b>设 $D_k$ 的寿命为 $X_k$（单位：h），$k=1,2,\cdots,30$。$X_k$ 服从率参数 $\lambda=0.1$ 的指数分布，即均值 $\theta=\dfrac1\lambda=10$，所以</p>
+$$E(X_k)=\dfrac1\lambda=10,\qquad D(X_k)=\dfrac1{\lambda^2}=100$$
+<p>总时数 $T=\displaystyle\sum_{k=1}^{30}X_k$。由独立性，</p>
+$$E(T)=30\times10=300,\qquad D(T)=30\times100=3\,000,\qquad \sqrt{D(T)}=\sqrt{3\,000}\approx54.77$$
+<p>由独立同分布的中心极限定理，$\dfrac{T-300}{\sqrt{3\,000}}$ 近似服从 $N(0,1)$。于是</p>
+$$P\{T>350\}=1-P\left\{\dfrac{T-300}{\sqrt{3\,000}}\le\dfrac{350-300}{\sqrt{3\,000}}\right\}\approx1-\Phi\left(\dfrac{50}{54.77}\right)=1-\Phi(0.91)$$
+$$=1-0.818\,6=0.181\,4$$
+<div class="ans">$P\{T>350\}\approx0.181\,4$</div>
+<p class="q" style="margin-top:10px">检验：350 在均值 300 之上约 0.9 个标准差，概率应明显小于 0.5 ✓。（精确值 $\approx0.177$，近似合理。）</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. 密度序列的依概率收敛</h2>
+<p class="q">设随机变量 $X_n$ 的概率密度为 $f_n(x)=\dfrac1\pi\cdot\dfrac{n}{1+n^2x^2}$，$-\infty\lt x\lt+\infty$。试证 $X_n\xrightarrow{P}0$ $\left(n\to+\infty\right)$。</p>
+<div class="tip">思路：这是证明题，直接用依概率收敛的定义：对任意 $\varepsilon>0$，证 $\displaystyle\lim_{n\to\infty}P\{|X_n-0|<\varepsilon\}=1$。$P\{|X_n|<\varepsilon\}$ 就是密度在 $\left(-\varepsilon,\varepsilon\right)$ 上的积分，原函数是 $\arctan$。</div>
+<p><b>证：</b>对任意 $\varepsilon>0$，</p>
+$$P\{|X_n-0|<\varepsilon\}=P\{-\varepsilon\lt X_n\lt\varepsilon\}=\int_{-\varepsilon}^{\varepsilon}\dfrac1\pi\cdot\dfrac{n}{1+n^2x^2}\,dx$$
+<p>令 $t=nx$，则 $dt=n\,dx$；$x=-\varepsilon$ 时 $t=-n\varepsilon$，$x=\varepsilon$ 时 $t=n\varepsilon$。所以</p>
+$$\int_{-\varepsilon}^{\varepsilon}\dfrac1\pi\cdot\dfrac{n}{1+n^2x^2}\,dx=\dfrac1\pi\int_{-n\varepsilon}^{n\varepsilon}\dfrac{1}{1+t^2}\,dt=\dfrac1\pi\Big[\arctan t\Big]_{-n\varepsilon}^{n\varepsilon}$$
+$$=\dfrac1\pi\left[\arctan(n\varepsilon)-\arctan(-n\varepsilon)\right]=\dfrac2\pi\arctan(n\varepsilon)$$
+<p>当 $n\to+\infty$ 时，$n\varepsilon\to+\infty$，$\arctan(n\varepsilon)\to\dfrac\pi2$，所以</p>
+$$\lim_{n\to\infty}P\{|X_n-0|<\varepsilon\}=\dfrac2\pi\cdot\dfrac\pi2=1$$
+<p>由 $\varepsilon$ 的任意性，根据依概率收敛的定义，$X_n\xrightarrow{P}0$ $\left(n\to+\infty\right)$。<b>证毕。</b></p>
+<p class="q" style="margin-top:10px">检验：$\displaystyle\int_{-\infty}^{+\infty}f_n(x)\,dx=\dfrac1\pi\left[\dfrac\pi2-\left(-\dfrac\pi2\right)\right]=1$，确实是概率密度 ✓。直觉：$n$ 越大，密度在 0 处越高越窄，概率都挤到 0 附近。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. 电话总机的外线配置</h2>
+<p class="q">某单位设置一台电话总机，共有 200 架电话分机。设每个电话分机有 5% 的时间要使用外线通话，且各分机是否使用外线相互独立。问总机需要安装多少条外线，才能以至少 90% 的概率保证需要外线的分机都能即时使用？</p>
+<div class="tip">思路：同时要用外线的分机数服从二项分布 → 棣莫弗–拉普拉斯中心极限定理。"都能即时使用"翻译成"要用外线的分机数 $\le$ 外线条数 $N$"。这是反求题：已知概率 $\ge0.9$，求最小的 $N$。</div>
+<p><b>解：</b>设某时刻需要使用外线的分机数为 $X$，则 $X\sim b(200,\,0.05)$，</p>
+$$E(X)=np=200\times0.05=10,\qquad D(X)=np(1-p)=200\times0.05\times0.95=9.5,\qquad \sqrt{D(X)}=\sqrt{9.5}\approx3.08$$
+<p>设安装 $N$ 条外线。需要外线的分机都能即时使用，即 $X\le N$。要求</p>
+$$P\{X\le N\}\ge0.90$$
+<p>由棣莫弗–拉普拉斯中心极限定理，</p>
+$$P\{X\le N\}=P\left\{\dfrac{X-10}{\sqrt{9.5}}\le\dfrac{N-10}{\sqrt{9.5}}\right\}\approx\Phi\left(\dfrac{N-10}{\sqrt{9.5}}\right)\ge0.90$$
+<p>查表 $\Phi(1.28)\approx0.90$，$\Phi$ 单调增，所以</p>
+$$\dfrac{N-10}{\sqrt{9.5}}\ge1.28\ \Longrightarrow\ N\ge10+1.28\times3.08\approx13.95$$
+<p>$N$ 取整数，所以至少安装 14 条外线。</p>
+<div class="ans">至少需要安装 <b>14</b> 条外线</div>
+<p class="q" style="margin-top:10px">检验：$N=14$ 时 $\Phi\left(\dfrac{4}{3.08}\right)=\Phi(1.30)=0.903\,2\ge0.90$ ✓；$N=13$ 时 $\Phi\left(\dfrac{3}{3.08}\right)=\Phi(0.97)=0.834\,0\lt0.90$ ✗。所以 14 是最少的。</p>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});</script>
+</body>
+</html>
