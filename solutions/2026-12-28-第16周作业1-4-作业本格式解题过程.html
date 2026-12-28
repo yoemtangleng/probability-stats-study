@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第16周作业 1–4 解题过程</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1e1c;--muted:#6b6a65;--line:#d9d6cc;--box:#ffffff;--tip:#f3f0e6}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1b;--fg:#ecebe6;--muted:#a3a19a;--line:#44433f;--box:#252523;--tip:#2d2c29}}
+body{background:var(--bg);color:var(--fg);font-family:"Songti SC","Noto Serif SC",serif;line-height:1.9;font-size:16px;margin:0;padding:24px 16px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.src{color:var(--muted);font-size:13px;margin:0 0 24px}
+section{background:var(--box);border:0.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 20px}
+h2{font-size:18px;font-weight:500;margin:0 0 8px}
+.q{color:var(--muted);font-size:14px;margin:0 0 10px}
+.tip{background:var(--tip);border-radius:8px;padding:8px 14px;font-size:14px;margin:0 0 12px}
+.ans{border:1px solid var(--fg);border-radius:8px;padding:6px 14px;display:inline-block;margin-top:6px}
+p{margin:4px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+svg.fig{display:block;max-width:100%;height:auto;margin:8px auto}svg.fig text{fill:var(--fg);font-size:14px}table{border-collapse:collapse;margin:8px auto;font-size:14px}td,th{border:0.5px solid var(--line);padding:2px 12px;text-align:center;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+<h1>第 16 周作业 1–4</h1>
+<p class="src">来源：第 16 周课件 p.89–90 ・ 作业本格式 ・ 灰色框是思路提示，不用抄</p>
+
+<section>
+<h2>1. 最大值的分布与无偏校正</h2>
+<p class="q">总体 $X$ 的概率密度为 $f(x;\theta)=\begin{cases}\dfrac{3x^2}{\theta^3},&0\lt x\lt\theta\\0,&\text{其他}\end{cases}$，$\theta>0$ 未知。$X_1,X_2,X_3$ 为简单随机样本，$T=\max\{X_1,X_2,X_3\}$。（I）求 $T$ 的概率密度；（II）确定 $\alpha$，使 $\alpha T$ 为 $\theta$ 的无偏估计。</p>
+<div class="tip">思路：看到 $\max$，先求分布函数，再求导。因为"最大的 $\le t$"就是"三个都 $\le t$"，独立就能相乘。<br>看到"无偏"，就写 $E(\alpha T)=\theta$，解出 $\alpha$。</div>
+<p><b>解：</b>（I）先求 $X$ 的分布函数。当 $0\lt x\lt\theta$ 时，</p>
+$$F(x)=\int_0^x\dfrac{3u^2}{\theta^3}\,du=\dfrac{1}{\theta^3}\Big[u^3\Big]_0^x=\dfrac{x^3}{\theta^3}$$
+<p>再求 $T$ 的分布函数。因为 $X_1,X_2,X_3$ 相互独立且与 $X$ 同分布，</p>
+$$F_T(t)=P\{T\le t\}=P\{X_1\le t,\,X_2\le t,\,X_3\le t\}=\left[F(t)\right]^3$$
+$$F_T(t)=\begin{cases}0,&t\le0\\[4pt]\left(\dfrac{t^3}{\theta^3}\right)^3=\dfrac{t^9}{\theta^9},&0\lt t\lt\theta\\[4pt]1,&t\ge\theta\end{cases}$$
+<p>对 $t$ 求导，得 $T$ 的概率密度：</p>
+<div class="ans">$f_T(t)=\begin{cases}\dfrac{9t^8}{\theta^9},&0\lt t\lt\theta\\0,&\text{其他}\end{cases}$</div>
+<p style="margin-top:14px">（II）先求 $E(T)$：</p>
+$$E(T)=\int_0^\theta t\cdot\dfrac{9t^8}{\theta^9}\,dt=\dfrac{9}{\theta^9}\int_0^\theta t^9\,dt=\dfrac{9}{\theta^9}\cdot\dfrac{\theta^{10}}{10}=\dfrac{9}{10}\theta$$
+<p>要使 $\alpha T$ 为 $\theta$ 的无偏估计，需要</p>
+$$E(\alpha T)=\alpha E(T)=\dfrac{9}{10}\alpha\theta=\theta\ \Longrightarrow\ \alpha=\dfrac{10}{9}$$
+<div class="ans">$\alpha=\dfrac{10}{9}$</div>
+<p class="q" style="margin-top:10px">检验：$\displaystyle\int_0^\theta\dfrac{9t^8}{\theta^9}\,dt=1$ ✓。$T$ 总是小于 $\theta$，所以要放大一点，$\alpha>1$ 合理 ✓。</p>
+</section>
+
+<section>
+<h2>2. 由上限求均值的双侧区间</h2>
+<p class="q">$X_1,\dots,X_n$ 来自总体 $N(\mu,\sigma^2)$，样本均值为 9.5，$\mu$ 的置信度 0.95 的等尾双侧置信区间的置信上限为 10.8，求该置信区间。</p>
+<div class="tip">思路：$\mu$ 的双侧置信区间是"样本均值 ± 同一个数"，左右对称。所以由上限就能推出下限，不需要知道 $n$ 和 $\sigma$。</div>
+<p><b>解：</b>正态总体均值 $\mu$ 的等尾双侧置信区间，不论 $\sigma^2$ 是否已知，都是下面的形式：</p>
+$$\left(\overline x-d,\ \ \overline x+d\right)$$
+<p>其中 $\sigma^2$ 已知时 $d=\dfrac{\sigma}{\sqrt n}z_{0.025}$；$\sigma^2$ 未知时 $d=\dfrac{s}{\sqrt n}t_{0.025}(n-1)$。区间关于 $\overline x$ 对称。</p>
+<p>由置信上限为 10.8，$\overline x=9.5$：</p>
+$$9.5+d=10.8\ \Longrightarrow\ d=1.3$$
+<p>所以置信下限为</p>
+$$\overline x-d=9.5-1.3=8.2$$
+<svg class="fig" viewBox="0 0 480 100" width="480" role="img" aria-label="数轴：下限8.2，中心9.5，上限10.8，左右距离都是1.3">
+<line x1="30" y1="55" x2="450" y2="55" stroke="currentColor"/>
+<line x1="90" y1="55" x2="390" y2="55" stroke="#D85A30" stroke-width="4"/>
+<circle cx="90" cy="55" r="4" fill="#D85A30"/><circle cx="240" cy="55" r="4" fill="currentColor"/><circle cx="390" cy="55" r="4" fill="#D85A30"/>
+<text x="165" y="42" text-anchor="middle">1.3</text><text x="315" y="42" text-anchor="middle">1.3</text>
+<text x="90" y="80" text-anchor="middle">下限 8.2</text><text x="240" y="80" text-anchor="middle">样本均值 9.5</text><text x="390" y="80" text-anchor="middle">上限 10.8</text></svg>
+<div class="ans">$\mu$ 的置信度为 0.95 的双侧置信区间为 $\left(8.2,\ 10.8\right)$</div>
+<p class="q" style="margin-top:10px">检验：中点 $\dfrac{8.2+10.8}{2}=9.5$ ✓。</p>
+</section>
+
+<section>
+<h2>3. 滚珠平均直径的区间估计</h2>
+<p class="q">滚珠直径服从正态分布，方差为 0.06。随机抽取 6 只，测得直径（mm）：14.6，15.1，14.9，14.8，15.2，15.1。求平均直径的 95% 置信区间。</p>
+<div class="tip">思路：求 $\mu$ 的区间，先看方差知不知道。这里方差<b>已知</b>，用 $z$（标准正态），不用 $t$。<br>注意：0.06 是 $\sigma^2$，不是 $\sigma$。</div>
+<p><b>解：</b>设直径 $X\sim N(\mu,\sigma^2)$，$\sigma^2=0.06$ 已知，$n=6$。</p>
+<p>因为 $\dfrac{\overline X-\mu}{\sigma/\sqrt n}\sim N(0,1)$，所以 $\mu$ 的置信水平为 $1-\alpha$ 的置信区间为</p>
+$$\left(\overline X-\dfrac{\sigma}{\sqrt n}z_{\alpha/2},\ \ \overline X+\dfrac{\sigma}{\sqrt n}z_{\alpha/2}\right)$$
+<p>（1）样本均值：</p>
+$$\overline x=\dfrac{14.6+15.1+14.9+14.8+15.2+15.1}{6}=\dfrac{89.7}{6}=14.95$$
+<p>（2）查表：$1-\alpha=0.95$，$\alpha=0.05$，$z_{0.025}=1.96$。</p>
+<p>（3）半个区间的长度：</p>
+$$\dfrac{\sigma}{\sqrt n}z_{0.025}=\sqrt{\dfrac{0.06}{6}}\times1.96=\sqrt{0.01}\times1.96=0.1\times1.96=0.196$$
+<p>（4）代入：</p>
+$$14.95-0.196=14.754,\qquad 14.95+0.196=15.146$$
+<div class="ans">平均直径的 95% 置信区间为 $\left(14.754,\ 15.146\right)$（mm）</div>
+<p class="q" style="margin-top:10px">检验：中点是 14.95 ✓。</p>
+</section>
+
+<section>
+<h2>4. 零件长度方差的区间估计</h2>
+<p class="q">零件长度 $X$ 服从正态分布。抽取 16 个，测得长度（mm）：12.15，12.12，12.01，12.08，12.09，12.16，12.03，12.01，12.06，12.13，12.07，12.11，12.08，12.01，12.03，12.06。求 $D(X)$ 的置信度为 95% 的置信区间。</p>
+<div class="tip">思路：求的是<b>方差</b> $\sigma^2$ 的区间，且 $\mu$ 未知，用 $\chi^2(n-1)$。<br>卡方曲线不对称，所以左右要各查一个数，不能写成"± 同一个数"。</div>
+<p><b>解：</b>设 $X\sim N(\mu,\sigma^2)$，$\mu$ 未知，$n=16$。</p>
+<p>因为 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$，所以</p>
+$$P\left\{\chi^2_{1-\alpha/2}(n-1)\lt\dfrac{(n-1)S^2}{\sigma^2}\lt\chi^2_{\alpha/2}(n-1)\right\}=1-\alpha$$
+<p>解出 $\sigma^2$，得置信水平为 $1-\alpha$ 的置信区间：</p>
+$$\left(\dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)},\ \ \dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\right)$$
+<p>（1）样本均值：</p>
+$$\overline x=\dfrac{1}{16}\sum_{i=1}^{16}x_i=\dfrac{193.2}{16}=12.075$$
+<p>（2）离差平方和，相同的数合在一起算：</p>
+<table><tr><th>$x_i$</th><th>个数</th><th>$x_i-\overline x$</th><th>个数 × $(x_i-\overline x)^2$</th></tr><tr><td>12.01</td><td>3</td><td>−0.065</td><td>0.012675</td></tr><tr><td>12.03</td><td>2</td><td>−0.045</td><td>0.004050</td></tr><tr><td>12.06</td><td>2</td><td>−0.015</td><td>0.000450</td></tr><tr><td>12.07</td><td>1</td><td>−0.005</td><td>0.000025</td></tr><tr><td>12.08</td><td>2</td><td>0.005</td><td>0.000050</td></tr><tr><td>12.09</td><td>1</td><td>0.015</td><td>0.000225</td></tr><tr><td>12.11</td><td>1</td><td>0.035</td><td>0.001225</td></tr><tr><td>12.12</td><td>1</td><td>0.045</td><td>0.002025</td></tr><tr><td>12.13</td><td>1</td><td>0.055</td><td>0.003025</td></tr><tr><td>12.15</td><td>1</td><td>0.075</td><td>0.005625</td></tr><tr><td>12.16</td><td>1</td><td>0.085</td><td>0.007225</td></tr><tr><td>合计</td><td>16</td><td></td><td>0.036600</td></tr></table>
+$$(n-1)s^2=\sum_{i=1}^{16}(x_i-\overline x)^2=0.0366,\qquad s^2=\dfrac{0.0366}{15}=0.00244$$
+<p>（3）查表：$\alpha=0.05$，自由度 $n-1=15$，</p>
+$$\chi^2_{0.025}(15)=27.488,\qquad \chi^2_{0.975}(15)=6.262$$
+<svg class="fig" viewBox="0 0 560 215" width="560" role="img" aria-label="自由度15的卡方分布曲线，左右两端各涂出0.025的面积">
+<polygon points="40,170 40.0,170.0 41.0,170.0 42.0,170.0 43.1,170.0 44.1,170.0 45.1,170.0 46.1,170.0 47.1,170.0 48.1,170.0 49.2,170.0 50.2,170.0 51.2,170.0 52.2,170.0 53.2,170.0 54.2,170.0 55.3,170.0 56.3,170.0 57.3,170.0 58.3,170.0 59.3,170.0 60.4,170.0 61.4,169.9 62.4,169.9 63.4,169.9 64.4,169.9 65.4,169.9 66.5,169.8 67.5,169.8 68.5,169.7 69.5,169.7 70.5,169.6 71.5,169.5 72.6,169.4 73.6,169.3 74.6,169.2 75.6,169.1 76.6,169.0 77.7,168.8 78.7,168.6 79.7,168.5 80.7,168.3 81.7,168.0 82.7,167.8 83.8,167.5 84.8,167.2 85.8,166.9 86.8,166.6 87.8,166.2 88.8,165.8 89.9,165.4 90.9,165.0 91.9,164.5 92.9,164.0 93.9,163.5 94.9,162.9 96.0,162.3 97.0,161.7 98.0,161.0 99.0,160.3 100.0,159.6 101.1,158.8 102.1,158.1 103.1,157.2 104.1,156.4 105.1,155.5 106.1,154.6 107.2,153.6 108.2,152.6 109.2,151.6 110.2,150.6 111.2,149.5 112.2,148.3 113.3,147.2 114.3,146.0 115.3,144.8 116.3,143.6 117.3,142.3 118.4,141.0 119.4,139.7 120.4,138.3 121.4,136.9 121.4,170" fill="#D85A30" fill-opacity=".55"/>
+<polygon points="397.3,170 397.3,157.8 399.1,158.2 400.8,158.6 402.5,159.0 404.2,159.4 405.9,159.8 407.6,160.1 409.3,160.5 411.0,160.8 412.7,161.1 414.4,161.4 416.1,161.7 417.8,162.0 419.6,162.3 421.3,162.6 423.0,162.9 424.7,163.1 426.4,163.4 428.1,163.6 429.8,163.8 431.5,164.1 433.2,164.3 434.9,164.5 436.6,164.7 438.3,164.9 440.0,165.1 441.8,165.3 443.5,165.4 445.2,165.6 446.9,165.8 448.6,165.9 450.3,166.1 452.0,166.2 453.7,166.4 455.4,166.5 457.1,166.7 458.8,166.8 460.5,166.9 462.3,167.0 464.0,167.1 465.7,167.3 467.4,167.4 469.1,167.5 470.8,167.6 472.5,167.7 474.2,167.8 475.9,167.8 477.6,167.9 479.3,168.0 481.0,168.1 482.8,168.2 484.5,168.2 486.2,168.3 487.9,168.4 489.6,168.4 491.3,168.5 493.0,168.6 494.7,168.6 496.4,168.7 498.1,168.7 499.8,168.8 501.5,168.8 503.3,168.9 505.0,168.9 506.7,169.0 508.4,169.0 510.1,169.1 511.8,169.1 513.5,169.1 515.2,169.2 516.9,169.2 518.6,169.2 520.3,169.3 522.0,169.3 523.8,169.3 525.5,169.4 527.2,169.4 528.9,169.4 530.6,169.4 532.3,169.5 534.0,169.5 534,170" fill="#D85A30" fill-opacity=".55"/>
+<polyline points="40.0,170.0 46.2,170.0 52.4,170.0 58.5,170.0 64.7,169.9 70.9,169.6 77.1,168.9 83.2,167.7 89.4,165.6 95.6,162.5 101.8,158.3 107.9,152.9 114.1,146.2 120.3,138.5 126.5,129.7 132.6,120.3 138.8,110.4 145.0,100.2 151.2,90.2 157.3,80.6 163.5,71.6 169.7,63.5 175.8,56.3 182.0,50.3 188.2,45.6 194.4,42.0 200.5,39.8 206.7,38.8 212.9,38.9 219.1,40.1 225.2,42.3 231.4,45.4 237.6,49.2 243.8,53.7 249.9,58.6 256.1,64.0 262.3,69.6 268.5,75.4 274.6,81.2 280.8,87.1 287.0,93.0 293.2,98.7 299.3,104.2 305.5,109.5 311.7,114.6 317.9,119.5 324.1,124.0 330.2,128.3 336.4,132.3 342.6,136.0 348.8,139.4 354.9,142.6 361.1,145.5 367.3,148.1 373.4,150.5 379.6,152.7 385.8,154.6 392.0,156.4 398.2,158.0 404.3,159.4 410.5,160.7 416.7,161.8 422.8,162.8 429.0,163.7 435.2,164.5 441.4,165.2 447.6,165.8 453.7,166.4 459.9,166.9 466.1,167.3 472.2,167.6 478.4,168.0 484.6,168.2 490.8,168.5 496.9,168.7 503.1,168.9 509.3,169.0 515.5,169.2 521.6,169.3 527.8,169.4 534.0,169.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="170" x2="545" y2="170" stroke="currentColor"/>
+<text x="121" y="190" text-anchor="middle">6.262</text><text x="397" y="190" text-anchor="middle">27.488</text>
+<text x="228" y="130" text-anchor="middle">中间 0.95</text>
+<text x="70" y="130" text-anchor="middle">左尾 0.025</text><text x="456" y="130" text-anchor="middle">右尾 0.025</text></svg>
+<p>（4）代入：</p>
+$$\text{下限}=\dfrac{0.0366}{27.488}\approx0.00133,\qquad \text{上限}=\dfrac{0.0366}{6.262}\approx0.00584$$
+<div class="ans">$D(X)$ 的置信度为 95% 的置信区间为 $\left(0.00133,\ 0.00584\right)$（mm²）</div>
+<p class="q" style="margin-top:10px">检验：$s^2=0.00244$ 落在区间里 ✓。易错：下限除以<b>大</b>的数 27.488，上限除以<b>小</b>的数 6.262。</p>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});</script>
+</body>
+</html>
