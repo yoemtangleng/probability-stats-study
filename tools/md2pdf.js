@@ -75,9 +75,12 @@ function renderBlocks(lines, dir) {
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(splitRow(lines[i])); i++; }
       const head = rows[0];
-      const body = rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
-      out += '<table><thead><tr>' + head.map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
-        body.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>\n';
+      const isSep = r => r.every(c => /^:?-+:?$/.test(c));
+      const body = rows.slice(1).filter(r => !isSep(r));
+      // 分隔行写 :-- 的列左对齐，其余居中
+      const al = (rows.find(isSep) || []).map(c => /^:-+$/.test(c) ? ' class="l"' : '');
+      out += '<table><thead><tr>' + head.map((c, k) => `<th${al[k] || ''}>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
+        body.map(r => '<tr>' + r.map((c, k) => `<td${al[k] || ''}>${inline(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>\n';
       continue;
     }
     if (t.startsWith('>')) {
@@ -111,9 +114,11 @@ h1{font-size:19pt;text-align:center;margin:0 0 6px}
 h2{font-size:14pt;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:2px;break-after:avoid}
 h3{font-size:12pt;margin:12px 0 4px;break-after:avoid}
 p,.para{margin:4px 0}.ln{margin:1px 0}.ln:has(.mfrac),.ln:has(.overline){line-height:2.7}
-table{border-collapse:collapse;margin:6px auto}
-th,td{border:1px solid #555;padding:2px 12px;text-align:center;font-weight:normal}
-thead th{background:#f2f2f2}
+table{border-collapse:collapse;margin:6px auto;break-inside:avoid}
+th,td{border:1px solid #555;padding:3px 9px;text-align:center;font-weight:normal}
+thead th{background:#f2f2f2;white-space:nowrap}
+th.l,td.l{text-align:left}
+tr{break-inside:avoid}
 .katex{font-size:1.08em}
 .katex-display{margin:6px 0;break-inside:avoid}
 .callout{border-left:4px solid #888;background:#f6f6f6;border-radius:4px;padding:4px 12px;margin:6px 0;break-inside:avoid;font-size:10.5pt}
