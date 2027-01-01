@@ -129,6 +129,7 @@ tr{break-inside:avoid}
 .c-warning{border-color:#d08a1f;background:#fdf5e8}.c-warning .ct{color:#a96c10}
 .c-info,.c-note{border-color:#3b75c4;background:#eef3fb}.c-info .ct,.c-note .ct{color:#2d5e9e}
 .fig{text-align:center;margin:6px 0;break-inside:avoid}
+.para:has(+ .fig){break-after:avoid}
 .page-break{break-after:page}
 .space{height:62mm}.space.big{height:110mm}
 `;
